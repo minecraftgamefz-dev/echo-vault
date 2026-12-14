@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Vault — a game you play by speaking</title>
+<meta name="description" content="Five vault doors, three lives, spoken riddles. A voice game built on Pollinations realtime voice models.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>🔐 Echo Vault</h1>
+    <p class="tagline">Five doors. Three lives. Answer out loud.</p>
+  </header>
+
+  <section class="hud" aria-label="Game status">
+    <div class="stat"><span class="label">Score</span><strong id="score">0</strong></div>
+    <div class="stat"><span class="label">Lives</span><strong id="lives">♥♥♥</strong></div>
+    <div class="stat"><span class="label">Door</span><strong id="door-label">– / 5</strong></div>
+    <div class="stat"><span class="label">Time</span><strong id="timer">–</strong></div>
+  </section>
+
+  <section class="doors" id="doors" aria-hidden="true"></section>
+
+  <section class="stage">
+    <div id="orb" class="orb idle" aria-hidden="true"></div>
+    <p id="status" role="status">Sign in with Pollinations, then press Start and speak your answers.</p>
+    <p id="riddle" class="riddle"></p>
+  </section>
+
+  <section class="controls">
+    <button type="button" id="signin">Sign in with Pollinations</button>
+    <button type="button" id="start" disabled>🎙️ Start voice game</button>
+    <button type="button" id="stop" disabled>Stop</button>
+    <button type="button" id="practice">Practice offline (typed, no voice)</button>
+  </section>
+
+  <form id="typed-form" class="typed">
+    <label for="typed">…or type an answer / “hint” / “repeat”</label>
+    <div class="typed-row">
+      <input id="typed" type="text" autocomplete="off" placeholder="Type here if the mic is not handy" disabled>
+      <button type="submit" id="typed-send" disabled>Send</button>
+    </div>
+  </form>
+
+  <section class="log-wrap">
+    <h2>Vault log</h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section class="how">
+    <h2>How to play</h2>
+    <ol>
+      <li>Sign in with Pollinations — the game runs on <em>your</em> balance, and the default voice model works on quest credit. You approve a small budget cap (1 Pollen, 1 day) on the consent screen.</li>
+      <li>Press <strong>Start voice game</strong> and allow the microphone. The vault keeper reads a riddle out loud.</li>
+      <li>Say the answer. Just the answer is fine — “echo”, “it’s an echo”, even a slightly mis-heard version usually counts.</li>
+      <li>Say <strong>“hint”</strong> for a clue (the door is worth 30% less) or <strong>“repeat”</strong> to hear the riddle again.</li>
+      <li>Wrong answers and running out of time cost a life. Open all five doors to win; lose all three lives and the vault seals shut.</li>
+    </ol>
+    <p class="fineprint">
+      Voice runs over one realtime WebSocket (speech in, speech out) through the
+      Pollinations SDK, model <code>openai/gpt-realtime-2.1-mini</code>. Usage is
+      billed to your account when the session closes. No key is stored on this
+      site; your sign-in key lives only in this tab. Headphones help — otherwise
+      the keeper may hear itself. No microphone? The typed box and offline
+      practice mode still play the full game.
+    </p>
+  </section>
+
+  <footer>
+    <a href="https://pollinations.ai/?ref=badge">
+      <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="28">
+    </a>
+  </footer>
+</main>
+
+<!-- The model's voice plays through an <audio> element, which browsers use as
+     the echo-cancellation reference (same trick as the SDK realtime example). -->
+<audio id="speaker" autoplay></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/@pollinations/sdk@5.1.0-alpha.51/dist/index.browser.min.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
