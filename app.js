@@ -442,7 +442,12 @@
   };
   $("start").onclick = startVoiceGame;
   $("practice").onclick = startPractice;
-  $("stop").onclick = () => endGame("Stopped. Usage is billed to your account when the session closes.");
+  $("stop").onclick = () =>
+    endGame(
+      mode === "voice"
+        ? "Stopped. Usage is billed to your account when the session closes."
+        : "Stopped.",
+    );
 
   if (!P) {
     setStatus("The Pollinations SDK did not load (network?). Voice is unavailable, but practice mode works.");
